@@ -1,0 +1,4 @@
+tadgen.c: In function ‘DestroiGenerico’:
+tadgen.c:49:11: warning: suggest explicit braces to avoid ambiguous ‘else’ [-Wdangling-else]
+   49 |         if(gen->elemento!=NULL)
+      |           ^

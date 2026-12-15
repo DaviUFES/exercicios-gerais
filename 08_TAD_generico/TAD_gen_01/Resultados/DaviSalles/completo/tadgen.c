@@ -3,10 +3,11 @@
 #include "tadgen.h"
 
 
-struct generic{
-    void *data;
-    int qtdElementos;
+struct generic
+{
     Type tipo;
+    int nElementos;
+    void *elemento;
 };
 
 /**
@@ -21,15 +22,17 @@ tGeneric* CriaGenerico(Type type, int numElem)
 {
     tGeneric *g = (tGeneric*)malloc(sizeof(tGeneric));
 
+    g->nElementos = numElem;
     g->tipo = type;
 
-    if(type == FLOAT){
-        g->data = (float*)malloc(sizeof(float)*numElem);
-    }else if(type == INT){
-        g->data = (int *)malloc(sizeof(int)*numElem);
+    if(type == INT)
+    {
+        g->elemento = (int*)malloc(sizeof(int)*numElem);
     }
-
-    g->qtdElementos = numElem;
+    else if(type == FLOAT)
+    {
+        g->elemento = (float*)malloc(sizeof(float)*numElem);
+    }
 
     return g;
 }
@@ -41,14 +44,14 @@ tGeneric* CriaGenerico(Type type, int numElem)
  */
 void DestroiGenerico(tGeneric* gen)
 {
-    if(gen){
-        if(gen->data){
-            if(gen->tipo == FLOAT){
-                free((float*)gen->data);
-            }else if(gen->tipo == INT){
-                free((int *)gen->data);
-            }
-        }free(gen);
+    if(gen!=NULL)
+    {
+        if(gen->elemento!=NULL)
+            if(gen->tipo == INT)
+                free((int*)gen->elemento);
+            else if(gen->tipo == FLOAT)
+                free((float*)gen->elemento);
+        free(gen);
     }
 }
 
@@ -59,17 +62,24 @@ void DestroiGenerico(tGeneric* gen)
  */
 void LeGenerico(tGeneric* gen)
 {
-    int i;
 
     printf("\nDigite o vetor:\n");
 
-    for(i = 0; i< gen->qtdElementos; i++){
-        if(gen->tipo == INT){
-            scanf("%d", &((int*)gen->data)[i]);
-        }else if(gen->tipo == FLOAT){
-            scanf("%f", &((float*)gen->data)[i]);
+    if(gen->tipo==INT)
+    {
+        for(int i = 0; i<gen->nElementos; i++)
+        {
+            scanf("%d", &((int*)gen->elemento)[i]);
         }
     }
+    else if (gen->tipo == FLOAT)
+    {
+        for(int i = 0; i<gen->nElementos; i++)
+        {
+            scanf("%f",&((float*)gen->elemento)[i]);
+        }
+    }
+    
 }
 
 /**
@@ -79,17 +89,19 @@ void LeGenerico(tGeneric* gen)
  */
 void ImprimeGenerico(tGeneric* gen)
 {
-    int i;
-
-    for(i = 0; i<gen->qtdElementos; i++){
-        if(gen->tipo == INT)
-            printf("%d", ((int*)gen->data)[i]);
-        else if(gen->tipo == FLOAT)
-            printf("%.2f", ((float*)gen->data)[i]);
-        if(i<gen->qtdElementos - 1)
-            printf(" ");
-
+    if(gen->tipo == INT)
+    {
+        for(int i = 0; i<gen->nElementos; i++)
+        {
+            printf("%d ",((int*)gen->elemento)[i]);
+        }
     }
-    printf("\n");
+    else if (gen->tipo == FLOAT)
+    {
+        for(int i = 0; i<gen->nElementos; i++)
+        {
+            printf("%.2f ", ((float*)gen->elemento)[i]);
+        }
+    }
 }
 
