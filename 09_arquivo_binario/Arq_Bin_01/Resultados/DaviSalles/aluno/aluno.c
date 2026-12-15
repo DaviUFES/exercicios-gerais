@@ -6,16 +6,17 @@
 struct aluno
 {
     char nome[100];
-    char dataNasc[100];
-    char curso[100];
-    char periodo[100];
-    int percentualConcluido;
+    char dtNasc[100];
+    char cursoUfes[100];
+    char periodoIngresso[100];
+    int percConclusao;
     float CRA;
 };
 
 Aluno** CriaVetorAlunos(int numeroAlunos)
 {
-    Aluno **a = (Aluno**)malloc(sizeof(Aluno));
+    Aluno **a = (Aluno**)malloc(sizeof(Aluno*)*numeroAlunos);
+
     return a;
 }
 
@@ -24,133 +25,141 @@ Aluno* CriaAluno(char *nome, char *dtNasc, char *cursoUfes, char* periodoIngress
     Aluno *a = (Aluno*)malloc(sizeof(Aluno));
 
     strcpy(a->nome, nome);
-    strcpy(a->dataNasc, dtNasc);
-    strcpy(a->curso, cursoUfes);
-    strcpy(a->periodo, periodoIngresso);
-    a->percentualConcluido = percConclusao;
+    strcpy(a->dtNasc, dtNasc);
+    strcpy(a->cursoUfes, cursoUfes);
+    strcpy(a->periodoIngresso, periodoIngresso);
+    a->percConclusao = percConclusao;
     a->CRA = CRA;
 
+    return a;
 }
 
 void LeAlunos(Aluno** vetorAlunos, int numeroAlunos)
 {
-    char nome[100], curso[100], dataNasc[100], periodo[100];
-    int percConclusao;
-    float CRA;
+    char nome[100], dtNasc[100], cursoUfes[100], periodoIngresso[100];
+    int percConclusao = 0;
+    float CRA = 0.0;
     for(int i = 0; i<numeroAlunos; i++)
     {
-        scanf("%*[^a-zA-Z]");
-        scanf("%[^\n]\n", nome);
-        scanf("%[^\n]\n", dataNasc);
-        scanf("%[^\n]\n", curso);
-        scanf("%[^\n]", periodo);
-        scanf("%d\n", &percConclusao);
-        scanf("%f\n", &CRA);
+        scanf(" %[^\n]", nome);
+        scanf(" %[^\n]", dtNasc);
+        scanf(" %[^\n]", cursoUfes);
+        scanf(" %[^\n]", periodoIngresso);
+        scanf("%d", &percConclusao);
+        scanf("%f", &CRA);
 
-        vetorAlunos[i] = CriaAluno(nome, dataNasc, curso, periodo, percConclusao, CRA);
+        vetorAlunos[i] = CriaAluno(nome, dtNasc, cursoUfes, periodoIngresso, percConclusao, CRA);
     }
 }
 
 void LiberaAlunos(Aluno** alunos, int numeroAlunos)
 {
     if(alunos != NULL)
-    {
+    { 
         for(int i = 0; i<numeroAlunos; i++)
+        {
             free(alunos[i]);
+        }
         free(alunos);
     }
 }
 
 void SalvaAlunosBinario(Aluno **alunos, char *fileName, int numeroAlunos)
 {
-    int tamanhoString;
     int qtdBytes = 0;
+    int tamanhoString;
 
-    FILE *fp;
+    FILE *f = fopen(fileName, "wb");
 
-    fp = fopen(fileName, "wb");
+    qtdBytes = sizeof(int)*fwrite(&numeroAlunos,sizeof(int), 1, f);
 
-    qtdBytes += sizeof(int)*fwrite(&numeroAlunos, sizeof(int), 1, fp);
 
     for(int i = 0; i<numeroAlunos; i++)
     {
         tamanhoString = strlen(alunos[i]->nome);
-        qtdBytes += (fwrite(&tamanhoString,sizeof(int),1,fp)*sizeof(int));
-        qtdBytes += fwrite(alunos[i]->nome, sizeof(char), tamanhoString, fp);
+        qtdBytes += (fwrite(&tamanhoString, sizeof(int), 1, f)*sizeof(int));
+        qtdBytes += fwrite(alunos[i]->nome, sizeof(char), tamanhoString,f);
 
-        tamanhoString = strlen(alunos[i]->dataNasc);
-        qtdBytes += (fwrite(&tamanhoString,sizeof(int),1,fp)*sizeof(int));
-        qtdBytes += fwrite(alunos[i]->dataNasc, sizeof(char), tamanhoString, fp);
+        tamanhoString = strlen(alunos[i]->dtNasc);
+        qtdBytes += (fwrite(&tamanhoString, sizeof(int), 1, f)*sizeof(int));
+        qtdBytes += fwrite(alunos[i]->dtNasc, sizeof(char), tamanhoString,f);
 
-        tamanhoString = strlen(alunos[i]->curso);
-        qtdBytes += (fwrite(&tamanhoString,sizeof(int),1,fp)*sizeof(int));
-        qtdBytes += fwrite(alunos[i]->curso, sizeof(char), tamanhoString, fp);
+        tamanhoString = strlen(alunos[i]->cursoUfes);
+        qtdBytes += (fwrite(&tamanhoString, sizeof(int), 1, f)*sizeof(int));
+        qtdBytes += fwrite(alunos[i]->cursoUfes, sizeof(char), tamanhoString,f);
 
-        tamanhoString = strlen(alunos[i]->periodo);
-        qtdBytes += (fwrite(&tamanhoString,sizeof(int),1,fp)*sizeof(int));
-        qtdBytes += fwrite(alunos[i]->periodo, sizeof(char), tamanhoString, fp);
+        tamanhoString = strlen(alunos[i]->periodoIngresso);
+        qtdBytes += (fwrite(&tamanhoString, sizeof(int), 1, f)*sizeof(int));
+        qtdBytes += fwrite(alunos[i]->periodoIngresso, sizeof(char), tamanhoString,f);
 
-        qtdBytes += (fwrite(&(alunos[i]->percentualConcluido),sizeof(int),1,fp)*sizeof(int));
+        qtdBytes += (fwrite(&(alunos[i]->percConclusao), sizeof(int), 1, f)*sizeof(int));
 
-        qtdBytes += (fwrite(&(alunos[i]->CRA), sizeof(float),1,fp)*sizeof(int));
+        qtdBytes += (fwrite(&(alunos[i]->CRA), sizeof(float),1,f)*sizeof(float));
     }
 
     printf("Numero de bytes salvos: %d\n", qtdBytes);
-    fclose(fp);
-
+    fclose(f);
 }
 
 void CarregaAlunosBinario(Aluno **alunos, char *fileName)
 {
-    FILE *fp = fopen(fileName,"rb");
+    FILE *f = fopen(fileName, "rb");
 
-    char nome[100], dataNasc[100], curso[100], periodo[100];
-    int numAlunos, tam;
+    char nome[100], dtNasc[100], cursoUfes[100], periodo[100];
     int percConclusao;
     float CRA;
+    int qtdAlunos, tam;
 
-    fread(&numAlunos,sizeof(int),1,fp);
+    fread(&qtdAlunos, sizeof(int), 1, f);
 
-    for(int i = 0; i<numAlunos; i++)
+    for(int i = 0; i<qtdAlunos; i++)
     {
+
+        /*
         memset(nome, 0, 100);
-        memset(dataNasc, 0, 100);
-        memset(curso, 0, 100);
+        memset(dtNasc, 0, 100);
+        memset(cursoUfes, 0, 100);
         memset(periodo, 0, 100);
+        */
 
-        fread(&tam, sizeof(int), 1, fp);
-        fread(nome,sizeof(char),tam,fp);
+        fread(&tam, sizeof(int), 1, f);
+        fread(nome, sizeof(char), tam, f);
+        nome[tam] = '\0';
 
-        fread(&tam, sizeof(int), 1, fp);
-        fread(dataNasc,sizeof(char),tam,fp);
+        fread(&tam, sizeof(int), 1, f);
+        fread(dtNasc, sizeof(char), tam, f);
+        dtNasc[tam] = '\0';
 
-        fread(&tam, sizeof(int), 1, fp);
-        fread(curso,sizeof(char),tam,fp);
+        fread(&tam, sizeof(int), 1, f);
+        fread(cursoUfes, sizeof(char), tam, f);
+        cursoUfes[tam] = '\0';
 
-        fread(&tam, sizeof(int), 1, fp);
-        fread(periodo,sizeof(char),tam,fp);
+        fread(&tam, sizeof(int), 1, f);
+        fread(periodo, sizeof(char), tam, f);
+        periodo[tam] = '\0';
 
-        fread(&percConclusao, sizeof(int),1,fp);
+        fread(&percConclusao, sizeof(int), 1, f);
 
-        fread(&CRA, sizeof(float), 1, fp);
+        fread(&CRA, sizeof(float), 1, f);
 
-        alunos[i] = CriaAluno(nome, dataNasc, curso, periodo, percConclusao, CRA);
+        alunos[i] = CriaAluno(nome, dtNasc, cursoUfes, periodo, percConclusao, CRA);
     }
 
-    fclose(fp);
 
+    fclose(f);
 }
 
 void ImprimeAlunos(Aluno** alunos, int numeroAlunos)
 {
-    for(int i=0; i<numeroAlunos; i++)
+
+    for(int i = 0; i<numeroAlunos; i++)
     {
         printf("Aluno %d:\n", i);
         printf("Nome: %s\n", alunos[i]->nome);
-        printf("Data Nascimento: %s\n", alunos[i]->dataNasc);
-        printf("Curso: %s\n", alunos[i]->curso);
-        printf("Periodo Ingresso: %s\n", alunos[i]->periodo);
-        printf("%% Conclusao do Curso: %d\n", alunos[i]->percentualConcluido);
+        printf("Data Nascimento: %s\n",alunos[i]->dtNasc);
+        printf("Curso: %s\n", alunos[i]->cursoUfes);
+        printf("Periodo Ingresso: %s\n", alunos[i]->periodoIngresso);
+        printf("%% Conclusao do Curso: %d\n", alunos[i]->percConclusao);
         printf("CRA: %.2f\n", alunos[i]->CRA);
     }
 }
