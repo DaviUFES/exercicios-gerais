@@ -1,17 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "pacote.h"
 
 
-/* typedef enum {
-    INT = 1,
-    CHAR = 2
-} Type; */
-
-struct pacote{
-    void *data;
-    int nElementos;
-    int somaPacotes;
+struct pacote
+{
+    void *dado;
+    int qtdElementos;
+    int somaPacote;
     Type tipo;
 };
 
@@ -26,23 +23,22 @@ struct pacote{
 tPacote* CriaPacote(Type type, int numElem)
 {
     tPacote *p = (tPacote*)malloc(sizeof(tPacote));
-
     if(p==NULL)
         return NULL;
 
-    p->nElementos = numElem;
-    p->somaPacotes = 0;
+    p->qtdElementos = numElem;
     p->tipo = type;
+    p->somaPacote = 0;
 
-    switch(type){
-        case CHAR:
-            p->data = (char *)malloc(sizeof(char)*(numElem+1));
-            break;
-        case INT:
-            p->data = (int *)malloc(sizeof(int)*(numElem));
-            break;
+    if(type == CHAR)
+    {
+        p->dado = (char*)malloc(sizeof(char)*(numElem+1));
     }
-    
+    else if (type == INT)
+    {
+        p->dado = (int*)malloc(sizeof(int)*numElem);
+    }
+
     return p;
 }
 
@@ -53,9 +49,14 @@ tPacote* CriaPacote(Type type, int numElem)
  */
 void DestroiPacote(tPacote* pac)
 {
-    if(pac){
-        if(pac->data){
-            free(pac->data);
+    if(pac!=NULL)
+    {
+        if(pac->dado!=NULL)
+        {
+            if(pac->tipo == INT)
+                free((int*)pac->dado);
+            if(pac->tipo == CHAR)
+                free((char*)pac->dado);
         }
         free(pac);
     }
@@ -69,22 +70,21 @@ void DestroiPacote(tPacote* pac)
 void LePacote(tPacote* pac)
 {
     printf("\nDigite o conteúdo do vetor/mensagem:");
-
-    for(int i = 0; i<pac->nElementos; i++){
-        switch(pac->tipo){
-            case CHAR:
-                scanf(" %c", &((char*)pac->data)[i]);
-                if(((char*)pac->data)[i] == '\n'){
-                    ((char*)pac->data)[i] = '\0';
-                }
-                break;
-            case INT:
-                scanf("%d", &((int *)pac->data)[i]);
-                break;
+    getchar();
+    for(int i = 0; i<pac->qtdElementos; i++)
+    {
+        if(pac->tipo == CHAR)
+        {
+            scanf("%c", &((char*)pac->dado)[i]);
+            if(((char*)pac->dado)[i] == '\n')
+                ((char*)pac->dado)[i] = '\0';
+        }
+        else if (pac->tipo == INT)
+        {
+            scanf("%d", &((int*)pac->dado)[i]);
         }
     }
-
-    scanf("%*[\n]");
+    
 }
 
 /**
@@ -94,22 +94,22 @@ void LePacote(tPacote* pac)
  */
 void ImprimePacote(tPacote* pac)
 {
-    int i;
 
     CalculaSomaVerificacaoPacote(pac);
-    printf("%d ", pac->somaPacotes);
+    printf("%d ", pac->somaPacote);
 
-    pac->somaPacotes = 0;
-    for(i = 0; i < pac->nElementos; i++) {
-        if(pac->tipo == INT) {
-            printf("%d", ((int *)pac->data)[i]);
-            i == (pac->nElementos-1) ? printf("") : printf(" "); 
-        } else if(pac->tipo == CHAR) {
-            printf("%c", ((char *)pac->data)[i]);
+    for (int i = 0; i <pac->qtdElementos; i++)
+    {
+        if(pac->tipo == CHAR)
+        {
+            printf("%c", ((char*)pac->dado)[i]);
+        }
+        else if (pac->tipo == INT)
+        {
+            printf("%d ", ((int*)pac->dado)[i]);
         }
     }
     printf("\n");
-
 }
 
 /**
@@ -119,10 +119,16 @@ void ImprimePacote(tPacote* pac)
  */
 void CalculaSomaVerificacaoPacote(tPacote* pac)
 {
-    for(int i=0; i<pac->nElementos; i++){
-        if(pac->tipo == INT)
-            pac->somaPacotes += ((int*)pac->data)[i];
-        else if(pac->tipo == CHAR)
-            pac->somaPacotes += (int)((char*)pac->data)[i];
+    pac->somaPacote = 0;
+    for (int i = 0; i <pac->qtdElementos; i++)
+    {
+        if(pac->tipo == CHAR)
+        {
+            pac->somaPacote += (int)((char*)pac->dado)[i]; 
+        }
+        else if (pac->tipo == INT)
+        {
+            pac->somaPacote += ((int*)pac->dado)[i];
+        }
     }
 }
