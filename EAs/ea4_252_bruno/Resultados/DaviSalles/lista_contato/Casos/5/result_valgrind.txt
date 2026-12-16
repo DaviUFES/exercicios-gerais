@@ -1,0 +1,110 @@
+==239289== Memcheck, a memory error detector
+==239289== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==239289== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==239289== Command: Resultados/DaviSalles/lista_contato/prog Resultados/DaviSalles/lista_contato/Casos/5
+==239289== Parent PID: 239288
+==239289== 
+==239289== Conditional jump or move depends on uninitialised value(s)
+==239289==    at 0x48EF706: __vfscanf_internal (vfscanf-internal.c:794)
+==239289==    by 0x48DDE55: __isoc99_scanf (isoc99_scanf.c:30)
+==239289==    by 0x4001D9A: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4002069: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==  Uninitialised value was created by a stack allocation
+==239289==    at 0x4001CC8: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 
+==239289== ---- Print suppression ? --- [Return/N/n/Y/y/C/c] ---- ==239289== Use of uninitialised value of size 8
+==239289==    at 0x48EC492: __vfscanf_internal (vfscanf-internal.c:893)
+==239289==    by 0x48DDE55: __isoc99_scanf (isoc99_scanf.c:30)
+==239289==    by 0x4001D9A: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4002069: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==  Uninitialised value was created by a stack allocation
+==239289==    at 0x4001CC8: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+--239289-- warning: evaluate_Dwarf3_Expr: unhandled DW_OP_ 0x9b
+==239289== Invalid write of size 1
+==239289==    at 0x48EC492: __vfscanf_internal (vfscanf-internal.c:893)
+==239289==    by 0x48DDE55: __isoc99_scanf (isoc99_scanf.c:30)
+==239289==    by 0x4001D9A: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4002069: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==  Address 0xfffffffe is not stack'd, malloc'd or (recently) free'd
+==239289== 
+==239289== 
+==239289== Process terminating with default action of signal 11 (SIGSEGV)
+==239289==  Access not within mapped region at address 0xFFFFFFFE
+==239289==    at 0x48EC492: __vfscanf_internal (vfscanf-internal.c:893)
+==239289==    by 0x48DDE55: __isoc99_scanf (isoc99_scanf.c:30)
+==239289==    by 0x4001D9A: RemoverContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4002069: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==  If you believe this happened as a result of a stack
+==239289==  overflow in your program's main thread (unlikely but
+==239289==  possible), you can try to increase the size of the
+==239289==  main thread stack using the --main-stacksize= flag.
+==239289==  The main thread stack size used in this run was 8388608.
+==239289== 
+==239289== HEAP SUMMARY:
+==239289==     in use at exit: 10,024 bytes in 21 blocks
+==239289==   total heap usage: 36 allocs, 15 frees, 15,320 bytes allocated
+==239289== 
+==239289== 16 bytes in 1 blocks are still reachable in loss record 1 of 6
+==239289==    at 0x4851858: malloc (vg_replace_malloc.c:447)
+==239289==    by 0x40017B1: CriarListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4001FE5: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 24 bytes in 3 blocks are still reachable in loss record 2 of 6
+==239289==    at 0x4858E43: calloc (vg_replace_malloc.c:1678)
+==239289==    by 0x400161C: CarregarContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x40019CF: CarregarListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4001FFC: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 112 bytes in 1 blocks are still reachable in loss record 3 of 6
+==239289==    at 0x485907F: realloc (vg_replace_malloc.c:1804)
+==239289==    by 0x400192E: AdicionarContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x40019E6: CarregarListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4001FFC: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 1,680 bytes in 14 blocks are still reachable in loss record 4 of 6
+==239289==    at 0x4858E43: calloc (vg_replace_malloc.c:1678)
+==239289==    by 0x4001260: CriarContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x400165E: CarregarContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x40019CF: CarregarListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289==    by 0x4001FFC: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 4,096 bytes in 1 blocks are still reachable in loss record 5 of 6
+==239289==    at 0x4851858: malloc (vg_replace_malloc.c:447)
+==239289==    by 0x4905A0B: _IO_file_doallocate (filedoalloc.c:91)
+==239289==    by 0x4916F85: _IO_doallocbuf (genops.c:373)
+==239289==    by 0x4914638: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:779)
+==239289==    by 0x4915232: _IO_new_file_xsputn (fileops.c:1305)
+==239289==    by 0x4915232: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1258)
+==239289==    by 0x49088D9: puts (ioputs.c:40)
+==239289==    by 0x4001FC0: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== 4,096 bytes in 1 blocks are still reachable in loss record 6 of 6
+==239289==    at 0x4851858: malloc (vg_replace_malloc.c:447)
+==239289==    by 0x4905A0B: _IO_file_doallocate (filedoalloc.c:91)
+==239289==    by 0x4916F85: _IO_doallocbuf (genops.c:373)
+==239289==    by 0x4913EAD: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:520)
+==239289==    by 0x4917072: _IO_default_uflow (genops.c:388)
+==239289==    by 0x48EB1B6: __vfscanf_internal (vfscanf-internal.c:685)
+==239289==    by 0x48DDE55: __isoc99_scanf (isoc99_scanf.c:30)
+==239289==    by 0x4001FDB: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/lista_contato/prog)
+==239289== 
+==239289== LEAK SUMMARY:
+==239289==    definitely lost: 0 bytes in 0 blocks
+==239289==    indirectly lost: 0 bytes in 0 blocks
+==239289==      possibly lost: 0 bytes in 0 blocks
+==239289==    still reachable: 10,024 bytes in 21 blocks
+==239289==         suppressed: 0 bytes in 0 blocks
+==239289== 
+==239289== For lists of detected and suppressed errors, rerun with: -s
+==239289== ERROR SUMMARY: 3 errors from 3 contexts (suppressed: 0 from 0)

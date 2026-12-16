@@ -1,17 +1,17 @@
-Arquivos Esperados Corretos: 3 de 5
-Pastas Compiladas Corretamente: 1 de 3 
-Pastas Linkadas Corretamente: 1 de 3
+Arquivos Esperados Corretos: 4 de 5
+Pastas Compiladas Corretamente: 2 de 3 
+Pastas Linkadas Corretamente: 2 de 3
 Teste contato
   - Resultados corretos: 6 de 18
   - Valgrinds corretos: 0 de 6
 Nota de DaviSalles para o teste contato: 2.00
 Teste lista_contato
-  - Resultados corretos: 0 de 18
-  - Valgrinds corretos: 0 de 6
-Nota de DaviSalles para o teste lista_contato: 0
+  - Resultados corretos: 5 de 18
+  - Valgrinds corretos: 5 de 6
+Nota de DaviSalles para o teste lista_contato: 3.32
 Teste main
   - Resultados corretos: 0 de 18
   - Valgrinds corretos: 0 de 6
 Nota de DaviSalles para o teste main: 0
-Nota de DaviSalles: 0+(0)+(2.00)+(0)
-Nota de DaviSalles: 2.00
+Nota de DaviSalles: 0+(0)+(2.00)+(3.32)
+Nota de DaviSalles: 5.32

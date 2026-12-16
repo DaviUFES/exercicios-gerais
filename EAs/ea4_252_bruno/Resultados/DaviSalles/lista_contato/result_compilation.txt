@@ -1,2 +1,13 @@
-cc1: fatal error: *.c: Arquivo ou diretório inexistente
-compilation terminated.
+lista_contato.c: In function ‘RemoverContatoListaContato’:
+lista_contato.c:232:17: warning: format ‘%c’ expects argument of type ‘char *’, but argument 2 has type ‘int’ [-Wformat=]
+  232 |         scanf("%c\n", tipo);
+      |                ~^     ~~~~
+      |                 |     |
+      |                 |     int
+      |                 char *
+lista_contato.c:232:9: warning: ‘tipo’ may be used uninitialized [-Wmaybe-uninitialized]
+  232 |         scanf("%c\n", tipo);
+      |         ^~~~~~~~~~~~~~~~~~~
+lista_contato.c:231:14: note: ‘tipo’ was declared here
+  231 |         char tipo;
+      |              ^~~~
