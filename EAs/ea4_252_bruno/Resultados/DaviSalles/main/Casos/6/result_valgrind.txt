@@ -1,0 +1,26 @@
+==264036== Memcheck, a memory error detector
+==264036== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==264036== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==264036== Command: Resultados/DaviSalles/main/prog Resultados/DaviSalles/main/Casos/6
+==264036== Parent PID: 264035
+==264036== 
+==264036== 
+==264036== HEAP SUMMARY:
+==264036==     in use at exit: 120 bytes in 1 blocks
+==264036==   total heap usage: 41 allocs, 40 frees, 20,136 bytes allocated
+==264036== 
+==264036== 120 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==264036==    at 0x485907F: realloc (vg_replace_malloc.c:1804)
+==264036==    by 0x40018D8: AdicionarContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/main/prog)
+==264036==    by 0x4001F90: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/main/prog)
+==264036== 
+==264036== 
+==264036== ---- Print suppression ? --- [Return/N/n/Y/y/C/c] ---- ==264036== LEAK SUMMARY:
+==264036==    definitely lost: 120 bytes in 1 blocks
+==264036==    indirectly lost: 0 bytes in 0 blocks
+==264036==      possibly lost: 0 bytes in 0 blocks
+==264036==    still reachable: 0 bytes in 0 blocks
+==264036==         suppressed: 0 bytes in 0 blocks
+==264036== 
+==264036== For lists of detected and suppressed errors, rerun with: -s
+==264036== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

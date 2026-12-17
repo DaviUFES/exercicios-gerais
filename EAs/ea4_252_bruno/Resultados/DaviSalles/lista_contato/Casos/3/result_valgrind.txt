@@ -1,15 +1,15 @@
-==239039== Memcheck, a memory error detector
-==239039== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==239039== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
-==239039== Command: Resultados/DaviSalles/lista_contato/prog Resultados/DaviSalles/lista_contato/Casos/3
-==239039== Parent PID: 239038
-==239039== 
-==239039== 
-==239039== HEAP SUMMARY:
-==239039==     in use at exit: 0 bytes in 0 blocks
-==239039==   total heap usage: 34 allocs, 34 frees, 19,304 bytes allocated
-==239039== 
-==239039== All heap blocks were freed -- no leaks are possible
-==239039== 
-==239039== For lists of detected and suppressed errors, rerun with: -s
-==239039== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==262213== Memcheck, a memory error detector
+==262213== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==262213== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==262213== Command: Resultados/DaviSalles/lista_contato/prog Resultados/DaviSalles/lista_contato/Casos/3
+==262213== Parent PID: 262212
+==262213== 
+==262213== 
+==262213== HEAP SUMMARY:
+==262213==     in use at exit: 0 bytes in 0 blocks
+==262213==   total heap usage: 34 allocs, 34 frees, 19,304 bytes allocated
+==262213== 
+==262213== All heap blocks were freed -- no leaks are possible
+==262213== 
+==262213== For lists of detected and suppressed errors, rerun with: -s
+==262213== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

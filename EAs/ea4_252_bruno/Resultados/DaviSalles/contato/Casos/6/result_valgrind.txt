@@ -1,26 +1,26 @@
-==238607== Memcheck, a memory error detector
-==238607== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
-==238607== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
-==238607== Command: Resultados/DaviSalles/contato/prog Resultados/DaviSalles/contato/Casos/6
-==238607== Parent PID: 238606
-==238607== 
-==238607== 
-==238607== HEAP SUMMARY:
-==238607==     in use at exit: 120 bytes in 1 blocks
-==238607==   total heap usage: 56 allocs, 55 frees, 18,919 bytes allocated
-==238607== 
-==238607== 120 bytes in 1 blocks are definitely lost in loss record 1 of 1
-==238607==    at 0x485907F: realloc (vg_replace_malloc.c:1804)
-==238607==    by 0x400195D: AdicionarContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/contato/prog)
-==238607==    by 0x4002068: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/contato/prog)
-==238607== 
-==238607== 
-==238607== ---- Print suppression ? --- [Return/N/n/Y/y/C/c] ---- ==238607== LEAK SUMMARY:
-==238607==    definitely lost: 120 bytes in 1 blocks
-==238607==    indirectly lost: 0 bytes in 0 blocks
-==238607==      possibly lost: 0 bytes in 0 blocks
-==238607==    still reachable: 0 bytes in 0 blocks
-==238607==         suppressed: 0 bytes in 0 blocks
-==238607== 
-==238607== For lists of detected and suppressed errors, rerun with: -s
-==238607== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==261771== Memcheck, a memory error detector
+==261771== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==261771== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==261771== Command: Resultados/DaviSalles/contato/prog Resultados/DaviSalles/contato/Casos/6
+==261771== Parent PID: 261770
+==261771== 
+==261771== 
+==261771== HEAP SUMMARY:
+==261771==     in use at exit: 120 bytes in 1 blocks
+==261771==   total heap usage: 56 allocs, 55 frees, 18,919 bytes allocated
+==261771== 
+==261771== 120 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==261771==    at 0x485907F: realloc (vg_replace_malloc.c:1804)
+==261771==    by 0x400195D: AdicionarContatoListaContato (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/contato/prog)
+==261771==    by 0x4002068: main (in /home/davi/Documentos/exercicios-gerais/EAs/ea4_252_bruno/Resultados/DaviSalles/contato/prog)
+==261771== 
+==261771== 
+==261771== ---- Print suppression ? --- [Return/N/n/Y/y/C/c] ---- ==261771== LEAK SUMMARY:
+==261771==    definitely lost: 120 bytes in 1 blocks
+==261771==    indirectly lost: 0 bytes in 0 blocks
+==261771==      possibly lost: 0 bytes in 0 blocks
+==261771==    still reachable: 0 bytes in 0 blocks
+==261771==         suppressed: 0 bytes in 0 blocks
+==261771== 
+==261771== For lists of detected and suppressed errors, rerun with: -s
+==261771== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
