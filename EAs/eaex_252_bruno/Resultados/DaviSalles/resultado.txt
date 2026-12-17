@@ -1,9 +1,21 @@
-Arquivos Esperados Corretos: 6 de 7
-Pastas Compiladas Corretamente: 1 de 1 
-Pastas Linkadas Corretamente: 1 de 1
+Arquivos Esperados Corretos: 7 de 7
+Pastas Compiladas Corretamente: 4 de 4 
+Pastas Linkadas Corretamente: 4 de 4
+Teste tSensorTemperatura
+  - Resultados corretos: 10 de 40
+  - Valgrinds corretos: 10 de 10
+Nota de DaviSalles para o teste tSensorTemperatura: 2.50
 Teste tMonitorador
-  - Resultados corretos: 10 de 10
+  - Resultados corretos: 10 de 40
   - Valgrinds corretos: 10 de 10
 Nota de DaviSalles para o teste tMonitorador: 2.50
-Nota de DaviSalles: 0+(2.50)
-Nota de DaviSalles: 2.50
+Teste tSensorPresenca
+  - Resultados corretos: 9 de 40
+  - Valgrinds corretos: 10 de 10
+Nota de DaviSalles para o teste tSensorPresenca: 2.25
+Teste main
+  - Resultados corretos: 8 de 40
+  - Valgrinds corretos: 10 de 10
+Nota de DaviSalles para o teste main: 2.00
+Nota de DaviSalles: 0+(2.25)+(2.50)+(2.50)+(2.00)
+Nota de DaviSalles: 9.25

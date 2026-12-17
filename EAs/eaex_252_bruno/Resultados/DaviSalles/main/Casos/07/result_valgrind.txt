@@ -1,0 +1,15 @@
+==301983== Memcheck, a memory error detector
+==301983== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==301983== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==301983== Command: Resultados/DaviSalles/main/prog Resultados/DaviSalles/main/Casos/07
+==301983== Parent PID: 301982
+==301983== 
+==301983== 
+==301983== HEAP SUMMARY:
+==301983==     in use at exit: 0 bytes in 0 blocks
+==301983==   total heap usage: 7 allocs, 7 frees, 8,272 bytes allocated
+==301983== 
+==301983== All heap blocks were freed -- no leaks are possible
+==301983== 
+==301983== For lists of detected and suppressed errors, rerun with: -s
+==301983== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

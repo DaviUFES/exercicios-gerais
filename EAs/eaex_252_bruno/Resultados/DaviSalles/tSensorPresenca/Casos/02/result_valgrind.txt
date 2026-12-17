@@ -1,0 +1,15 @@
+==299972== Memcheck, a memory error detector
+==299972== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==299972== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==299972== Command: Resultados/DaviSalles/tSensorPresenca/prog Resultados/DaviSalles/tSensorPresenca/Casos/02
+==299972== Parent PID: 299971
+==299972== 
+==299972== 
+==299972== HEAP SUMMARY:
+==299972==     in use at exit: 0 bytes in 0 blocks
+==299972==   total heap usage: 21 allocs, 21 frees, 8,728 bytes allocated
+==299972== 
+==299972== All heap blocks were freed -- no leaks are possible
+==299972== 
+==299972== For lists of detected and suppressed errors, rerun with: -s
+==299972== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
